@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 17th Birthday My Queen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --deep-rose: #c75a7c;
+            --glass: rgba(255, 255, 255, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffeff2;
+            color: #444;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- HEART ANIMATION BACKGROUND --- */
+        .bg-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -10vh;
+            color: rgba(255, 255, 255, 0.5);
+            animation: floatUp linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Login Screen */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, #ff9a9e 0%, #fecfef 100%);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; transition: opacity 0.8s ease;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px; border-radius: 30px;
+            text-align: center; width: 90%; max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        input[type="password"] {
+            padding: 12px; width: 100%; border: 1.5px solid var(--deep-rose);
+            border-radius: 12px; margin-bottom: 20px; text-align: center; outline: none;
+        }
+
+        .unlock-btn {
+            background: var(--deep-rose); color: white; border: none;
+            padding: 12px 30px; border-radius: 50px; cursor: pointer;
+            font-weight: 600; width: 100%;
+        }
+
+        /* Hero & Content */
+        .hero-section {
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            position: relative;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 10vw, 5rem);
+            background: linear-gradient(to right, #d4af37, #c75a7c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        #main-content { display: none; opacity: 0; transition: 1s; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        section {
+            margin: 60px 0; padding: 20px;
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .section-title { 
+            color: var(--deep-rose); margin-bottom: 25px; 
+            font-size: 1.8rem; font-weight: 600; text-align: left;
+        }
+
+        .full-wish-text { 
+            font-size: 1.1rem; line-height: 2.2; color: #333; 
+            text-align: left; width: 100%; 
+        }
+
+        .timer-display { display: flex; justify-content: space-between; gap: 8px; max-width: 450px; margin: 0 auto; }
+        .time-box { 
+            background: rgba(255,255,255,0.4); 
+            padding: 10px; border-radius: 12px; 
+            flex: 1; min-width: 70px; text-align: center;
+        }
+        .time-val { font-size: 1.5rem; font-weight: bold; color: var(--deep-rose); display: block; }
+        .time-label { font-size: 0.7rem; color: #555; }
+
+        .memory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .memory-box {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 25px; border-radius: 20px;
+            cursor: pointer; transition: 0.3s; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .memory-box:hover { transform: translateY(-5px); background: rgba(255,255,255,0.5); }
+        
+        .memory-cover h3 { margin-top: 10px; font-size: 1.1rem; color: #444; }
+        .memory-content { display: none; animation: fadeIn 0.5s; text-align: left; margin-top: 15px; color: #333; line-height: 1.6; }
+        
+        .memory-box.active .memory-cover { display: none; }
+        .memory-box.active .memory-content { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        footer { text-align: center; padding: 50px; color: #777; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container" id="heart-container"></div>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2 style="color: var(--deep-rose); margin-bottom: 10px;">For My Princess 💖</h2>
+            <p style="margin-bottom: 20px; font-size: 0.85rem; color: #777;">Type Ur Luv Password</p>
+            <input type="password" id="password" placeholder="Hint:bd date and others">
+            <button class="unlock-btn" onclick="checkPassword()">Unlock Memories 🎁</button>
+            <p id="error-msg" style="color: red; margin-top: 15px; display: none; font-size: 0.8rem;">Wrong Password!</p>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Monplaisir/Happy_Birthday_To_You/Monplaisir_-_01_-_Happy_Birthday_To_You.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-content">
+        
+        <div class="hero-section">
+            <h1 class="main-title">Happy 17th Birthday</h1>
+        </div>
+
+        <div class="container">
+            
+            <section>
+                <h2 class="section-title">Happy Birthday, My Main</h2>
+                <div class="full-wish-text">
+                    <div class="message-box">
+                        Happy 17th birthday ပါ ဘေဘီချစ်ဆုံးလေးရေ မွေးနေ့မှာပျော်ရွှင်ပါစေဗျာ မိဘပေါ်သိတက်တဲ့ပြီး လိမ္မာတဲ့ သမီးလေးဖြစ်ပါစေဗျာ" ပညာရေးမှာလဲ ထူးချွန်အောင်မြင်ပြီး ကိုယ်လိုချင်တဲ့ ရည်မှန်းချက် ပန်းတိုင်ကိုလဲ ရောက်နိုင်ပါစေဗျ၊ဖြစ်ချင်တာတွေလဲ ဖြစ်နိုင်ပါစေဗျာကျန်းမာရေးကောင်းမွန်ပြီး အနာမျိုး96ပါကင်းရှင်းပါစေ ကပ်ကြီးသုံးပါးမှ ကျော်လွားနိုင်ပါစေဗျ အခုလာမဲ့မွေးနေ့ကစပြီး နောက်နှစ်ပေါင်းများစွာတိုင်အောင် ပျော်ရွှင်ပါစေ ကံကောင်းပါစေ စိတ်ညစ်စရာတွေမှကင်းဝေးပါစေဗျ လာမဲ့နှစ် ကျောင်းတက်ရဦးမဲ့ G11 နဲ့ G12 တွေမှာလဲကောင်းမွန်စွာသင်ယူနိုင်ပြီး ကောင်းမွန်စွာဖြေဆိုနိုင်ပါစေ လို့ ကိုကိုကဆုမွန်ကောင်းတောင်းပေးလိုက်ပါတယ်ဗျာ။
+
+    စတွဲထဲကကိုကိုနဲ့ဖြတ်သန်းခဲ့ရတာတွေ အချိန်တွေကခဏလေးလိုပဲနော် အတူတူရီခဲ့ကြတာ အတူတူပျော်ခဲ့ရတာ အတူတူဝမ်းနဲ့ခဲ့ရတာတွေက အမှတ်တရတွေပါပဲ တစ်ယောက်နဲ့တစ်ယောက် မိသားစုလို သူငယ်ချင်းလို ချစ်သူရည်းစားတစ်ယောက်လို ပွင့်"လင်း"နဲ့နွေးထွေးမှုအပြန်အလှန်ပေးရင်း နားလည်မှုတွေလွဲတယ် ရန်ဖြစ်ကြတယ်ဆိုပင်မဲ့လဲ နာရီပိုင်းလောက်ပဲမခေါ်မပြောစိတ်ဆိုးကြပြီး မနေနိုင်ပဲနှစ်ယောက်လုံးပြန်ခေါ်ကြတာပဲ ဒါဟာချစ်လို့ပဲမဟုတ်လား အချစ်တွေထပ်တူကျရင်ကြည်နူးစရာလေးပါဗျာ ဘေဘီလိုချစ်ဖို့ကောင်းတဲ့ကောင်မလေးက ကိုကိုမရှာပဲတွေ့ခဲ့တဲ့ရတနာလေးပါဗျာ ဘာကိုမှမကြည့်ပဲ ကိုကိုရင်ခွင်ထဲကို ဝင်ရောက်လာတဲ့အတွက်ကော ဝမ်းနဲနေတဲ့အချိန် အားငယ်နေတဲ့အချိန်တွေ ရှိနေပေးတာတွေကော အမြဲကိုကိုဘက်မှာရှိနေပေးပြီး လမ်းပြပေးတဲ့အတွက်လဲဘေဘီကိုကျေးဇူးတင်ပါတယ်ဗျာ ဒီအတောအတွင်းကိုကို ဆိုးခဲ့တာတွေ မလိမ္မာခဲ့တာတွေ လဲရှိကောင်းရှိပါလိမ်မယ် ဒါမဲ့ ဘေဘီပေါ်ပဲ အဲ့လိုလုပ်လို့ရတာမို့လို့ မငြိုငြင်ပဲ ဆက်ချစ်ပေးပါအုံးဗျာ ဘေဘီရဲ့မွေးနေ့က3.6.2009ဆိုပင်မဲ့ အဲ့နေ့ကျကျောင်းတွေဖွင့်ရပြီး အနားမှာနေပြီမလုပ်ပေးနိုင်တဲ့အတွက် ဒီနေ့ကိုကြိုစီစဥ်ပြီးလုပ်ပေးလိုက်ရတာပါဗျာ ကိုယ်ပိုင်ကျောင်းပြောင်းတော့မှာဆိုပင်မဲ့အရင် လိုကျောင်းတူတုံးကလို မုန့်စားကျောင်းတူတူသွားချင်သေးတယ် ကျောင်းဆင်းချိန်တူတူပြန်ချင်သေတယ်ဗျာ အားတဲ့ချိန်တွေမှာလဲအမြဲတူတူရှိချင်သေးတယ် ဒီမျက်နှာလေးကိုအရင်မြင်ချင်တိုင်းလာကြည့်လို့မရတော့လို့ဝမ်းနည်းပင်မဲ့ အမြဲမြင်ချင်နေသေးတယ်ဗျာ အရင်ကလိုမျိုး အမှတ်တရတွေ မျိုးတွေကို ရှေ့ဆက်ရှောက်မဲ့လမ်းမှာဖန်တီးချင်သေးတယ် ကိစ္စသေး"လေးကစလို့အမျိုးသောကိစ္စတွေ အမှတ်တရတွေ စုဆောင်းချင်သေးတယ်ဗျာ ကြုံလာခဲ့ရတဲ့ ဝမ်းနည်းမှုတွေပူဆွေးမှုတွေကို မေ့ထားပြီး ကိုကိုနဲ့အတူ လက်ကိုတွဲပြီး ပျော်"ရွှင်"ဖြတ်သန်းကြမယ်နော် ဘေဘီကို မျက်ရည်မကျစေချင်ဘူး ဘေဘီရဲ့အပြုံးလေးကိုနေ့တိုင်မြင်ချင်တယ် နေ့တိုင်းပျော်စေချင်တယ် ကိုကိုနှလုံးသားကိုအရည်ပျော်စေတာက ဘေဘီအပြုံးလေးနဲ့ သွားထပ်လေးပါပဲ အဲ့တာကြောင့်ပျော်"နေပါ ပြုံး"လေးနေပါဗျာ။
+
+    ကိုကိုတို့ fist date က စလို့ခုချိန်ထိ တူတူကုန်ဆုံးခဲ့တဲ့အချိန်တွေ ဘုရားမှာတွေ့တာလေးတွေ တူတူလျှောက်ခဲ့တဲ့လမ်းတွေ စက်ဘီးပတ်စီးခဲ့တာတွေ လျှောက်လည်ခဲ့တာတွေ Yangon universtry တူတူသွားခဲ့တာတွေ ကိုကိုအိမ်အလည်လာခဲ့တာတွေ နေရာတိုင်းမှာဖြစ်ပျက်ခဲ့တာလေးတွေ universtry ပွဲမှာဘေဘီက ကိုကိုပုခုံးပေါ်မှီပြီးအိပ်ပျော်နေတာလေးတွေ ပန်းခြံထဲမှာနှစ်ယောက်သားဆော့ခဲ့ကြတာလေးတွေ ကန်တင်းမှာ တူတူမုန့်စားခဲ့တာတွေ taxiတွေybsတွေ တူတူအကြာကြီးစီးခဲ့တာတွေ ပြန်တွေးမိရင်တစ်ကယ် ကြည်နူးဖို့ကောင်းပြီးနွေးထွေးပါတယ်ဗျာ နောက်ထပ်နောက်ထပ်မွေးနေ့တွေမှာလဲတူတူရှိသွားချင်ပါတယ် နားလည်မှုအပြည့်နဲ့အမြဲလက်တွဲပေးထားမှာပါနော် 17 နနှစ်ပြည့်ကစလို့ နောင်နှစ်ပေါင်းများစွာတိုင်အောင် သက်ဆုံးတဲ့ထိအတူ နားလည်မှုအပြည့်နဲ့နွေးထွေးစေပြီး လက်တွဲချင် တယ်ဗျာ အရမ်းရမ်းအများကြီးချစ်တယ်နော်။
+                    </div>
+                    <div style="font-weight: 600; color: var(--deep-rose); margin-top: 30px;">
+                        အရမ်းချစ်ရပါသော ချစ်သူလေး <br>By a thiee ly
+                    </div>
+                </div>
+            </section>
+
+            <section style="text-align: center;">
+                <h2 class="section-title" style="text-align: center;">Since We Started ⏳</h2>
+                <div class="timer-display">
+                    <div class="time-box"><span class="time-val" id="days">0</span><span class="time-label">Days</span></div>
+                    <div class="time-box"><span class="time-val" id="hours">0</span><span class="time-label">Hours</span></div>
+                    <div class="time-box"><span class="time-val" id="minutes">0</span><span class="time-label">Min</span></div>
+                    <div class="time-box"><span class="time-val" id="seconds">0</span><span class="time-label">Sec</span></div>
+                </div>
+                <p style="margin-top:15px; color: #555; font-size: 0.9rem;">Together Since: August 3, 2025</p>
+            </section>
+
+            <section>
+                <h2 class="section-title">Our Sweet Memories 💌</h2>
+                <div class="memory-grid">
+                    
+                    <div class="memory-box" onclick="this.classList.toggle('active')">
+                        <div class="memory-cover">
+                            <div style="font-size: 2.5rem;">🌸</div>
+                            <h3>The First Talk</h3>
+                            <p style="font-size: 0.8rem; color: var(--deep-rose);">Tap to Open</p>
+                        </div>
+                        <div class="memory-content">
+                            <p>ဘေဘီနဲ့ပထမဆုံးတွေ့တဲ့အချိန်လေးမုန့်စျေးတန်းမှာမုန့်လဲခဲ့တဲ့အချိန်လေးမှာ အပြုံး"ချို"လေး အကောင်သေး"လေးနဲ့ လူကိုချစ်မိအောင်လုပ်သွားတာ🫶🏻</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-box" onclick="this.classList.toggle('active')">
+                        <div class="memory-cover">
+                            <div style="font-size: 2.5rem;">📱</div>
+                            <h3>Late Night Calls</h3>
+                            <p style="font-size: 0.8rem; color: var(--deep-rose);">Tap to Open</p>
+                        </div>
+                        <div class="memory-content">
+                            <p>မအိပ်ခင်ထိ စကားတွေပြောတယ်အိပ်ခံနီးgood nignt ပြောတာလေးတွေအာဘွားပေးခဲ့တာလေးတွေ ကကိုကိုရဲ့ ပျော်ရွှင်မှုတစ်စိတ်တစ်ပိုင်းပါပဲ🫶🏻❤️‍🔥</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-box" onclick="this.classList.toggle('active')">
+                        <div class="memory-cover">
+                            <div style="font-size: 2.5rem;">☁️</div>
+                            <h3>First Confession</h3>
+                            <p style="font-size: 0.8rem; color: var(--deep-rose);">Tap to Open</p>
+                        </div>
+                        <div class="memory-content">
+                            <p>ရင်ခုန်စွာနဲ့ ပထမဆုံး ဘေဘီက ကိုကို့ကို ttမှာစကားလာပြောတဲ့အချိန်လေး အူလည်"နဲ့ စကားလာပြောပြီး လူကိုသိမ်းပိုက်သွားခဲ့တဲ့ ဘေဘီလူဆိုးလေးနဲ့ ခုတော့8လကျော်သွားပြီ</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-box" onclick="this.classList.toggle('active')">
+                        <div class="memory-cover">
+                            <div style="font-size: 2.5rem;">🍫</div>
+                            <h3>Small Fights</h3>
+                            <p style="font-size: 0.8rem; color: var(--deep-rose);">Tap to Open</p>
+                        </div>
+                        <div class="memory-content">
+                            <p>တစ်ခါတစ်လေနားလည်မှုတွေလွဲကြပြီးရန်ဖြစ်ကြတယ် တစ်ယောက်နဲ့တစ်ယောက်မခေါ်မပြောပဲနေကြတယ် ဒါမဲ့လဲနာရီပိုင်းလောက်နဲ့ပဲပြန်ခေါ်ကြတာပဲ ကိစ္စသေး"လေးပဲဖြစ်"အကြီး"ပဲဖြစ်" တူတူကျော်လွားခဲ့ကြတာပဲ။</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-box" onclick="this.classList.toggle('active')">
+                        <div class="memory-cover">
+                            <div style="font-size: 2.5rem;">✨</div>
+                            <h3>Future Dreams</h3>
+                            <p style="font-size: 0.8rem; color: var(--deep-rose);">Tap to Open</p>
+                        </div>
+                        <div class="memory-content">
+                            <p>ရှေ့ဆက်‌လျှောက်‌မဲ့လမ်းက ဘလိုပဲဖြစ်နေပါစေ လက်တွဲမဖြုတ်ပဲနဲ့ တူတူရှိနေဖို့ အတွက် တူတူကြိုးစားကြမယ် အနာဂတ်မှာ ရောက်လာမဲ့သား"မီး"လေးတွေကို အမှတ်တရတွေပြောပြမယ်။</p>
+                        </div>
+                    </div>
+
+                    <div class="memory-box" onclick="this.classList.toggle('active')">
+                        <div class="memory-cover">
+                            <div style="font-size: 2.5rem;">💍</div>
+                            <h3>Always You</h3>
+                            <p style="font-size: 0.8rem; color: var(--deep-rose);">Tap to Open</p>
+                        </div>
+                        <div class="memory-content">
+                            <p>စချစ်ထဲက မေတ္တာလဲမပျက် အချစ်တွေလဲမလျှော့သွား တစ်နေ့ထပ်တစ်နေပိုတိုးလာပြီး ပိုပိုချစ်လာတယ် အရင်ကလဲဘေဘီကိုပဲချစ်ခဲ့တယ် အခုလဲဘေဘီကိုပဲချစ်မယ် နောက်လဲဘေဘီကိုပဲချစ်သွားမယ်။🫶🏻</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <footer>
+                Created with Love for My Queen ❤️ 2026
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const input = document.getElementById('password').value;
+            if(input === "3.8.2025 k&s") {
+                document.getElementById('login-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    setTimeout(() => { document.getElementById('main-content').style.opacity = '1'; }, 100);
+                    
+                    var music = document.getElementById('bg-music');
+                    music.play().catch(e => console.log("Audio play blocked"));
+                }, 800);
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        // --- UPDATED TIMER LOGIC ---
+        function updateTimer() {
+            // စတွဲတဲ့ရက်စွဲကို August 3, 2025 လို့ ပြင်ဆင်ထားပါတယ်
+            const startDate = new Date("August 3, 2025 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = now - startDate;
+            
+            // အနာဂတ်ရက်စွဲဖြစ်နေရင် အနှုတ်မပြအောင် 0 သတ်မှတ်ထားခြင်း
+            const timeDiff = Math.max(0, diff);
+            
+            document.getElementById("days").innerText = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((timeDiff % (1000 * 60)) / 1000);
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        function createHearts() {
+            const container = document.getElementById('heart-container');
+            const hearts = ['❤️', '💖', '🌸', '💗', '💕'];
+            
+            for(let i=0; i<30; i++) {
+                let heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 15 + 8) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+    </script>
+</body>
+</html>
+
+
+
